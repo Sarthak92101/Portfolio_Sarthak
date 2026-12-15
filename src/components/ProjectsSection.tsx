@@ -11,6 +11,7 @@ interface Project {
 }
 
 const projects: Project[] = [
+  { title: "Prism — AI Pull Request Review Agent", description: "An AI agent that reviews GitHub pull requests by inspecting changed files, diffs, file context, and CI results. It returns validated structured findings and requires human approval before publishing comments. Includes live activity, Langfuse tracing, usage tracking, rate-limit retries, and cost controls.", tags: ["Next.js", "TypeScript", "Groq API", "GitHub REST API", "Zod", "Langfuse", "MCP"], github: "https://github.com/Sarthak92101/Prism_PR_Review_Agent", live: "https://prism-pr-review-agent.vercel.app/" },
   { title: "Resume Builder", description: "A full-stack tool for creating, previewing, and exporting polished resumes, with dynamic forms and a live document preview.", tags: ["React", "Node.js", "Express", "MongoDB", "GenAI"], github: "https://github.com/Sarthak92101/ResumeBuilder", live: "https://resume-builder-delta-liart.vercel.app/" },
   { title: "Just Rest", description: "A sleep and recovery brand concept that flips Nike’s hustle language into a calming digital experience, complete with a sleep score and phone dashboard.", tags: ["Next.js", "React", "Tailwind CSS"], github: "https://github.com/Sarthak92101/JustRest", live: "https://justrest-sleep.netlify.app" },
   { title: "Music System", description: "An AI-powered music recommendation experience that uses user preferences and third-party APIs to make discovery feel personal.", tags: ["JavaScript", "React", "API", "AI Tools"], github: "https://github.com/Sarthak92101/MUSIC", live: null },
@@ -28,7 +29,7 @@ const ProjectsSection = () => {
   const isInView = useInView(ref, { once: true, margin: "-80px" });
   const [activeFilter, setActiveFilter] = useState("All");
   const filteredProjects = activeFilter === "All" ? projects : projects.filter((project) => {
-    if (activeFilter === "Full Stack") return project.tags.some((tag) => ["Node.js", "Express", "MongoDB"].includes(tag));
+    if (activeFilter === "Full Stack") return project.tags.some((tag) => ["Next.js", "Node.js", "Express", "MongoDB"].includes(tag));
     if (activeFilter === "Frontend") return project.tags.some((tag) => ["React", "Next.js", "HTML"].includes(tag));
     return project.tags.some((tag) => /AI|GenAI|API/i.test(tag));
   });
